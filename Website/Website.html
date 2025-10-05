@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💕</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom right, #ffe6f2, #ffd6eb);
+    color: #444;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  section {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+
+  section.active {
+    display: flex;
+  }
+
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  h1, h2, p {
+    text-align: center;
+    margin: 10px;
+  }
+
+  input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    text-align: center;
+  }
+
+  button {
+    background-color: #ff66a3;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-size: 16px;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+
+  button:hover {
+    background-color: #ff3385;
+    transform: scale(1.05);
+  }
+
+  /* Spotify-like Playlist */
+  .playlist {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    padding: 20px;
+    width: 300px;
+    text-align: center;
+  }
+
+  .track {
+    margin: 15px 0;
+  }
+
+  audio {
+    width: 100%;
+  }
+
+  /* Photos Section */
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    width: 80%;
+    justify-items: center;
+  }
+
+  .photos img {
+    width: 100%;
+    max-width: 150px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+  }
+
+  .photos img:hover {
+    transform: scale(1.1);
+  }
+
+  /* Envelope Section */
+  .envelope-container {
+    position: relative;
+    text-align: center;
+  }
+
+  .envelope {
+    position: relative;
+    width: 250px;
+    height: 150px;
+    background: #ff7eb9;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 1s ease, opacity 1s ease;
+  }
+
+  .envelope:before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 125px solid transparent;
+    border-right: 125px solid transparent;
+    border-bottom: 80px solid #ff5ca0;
+    transition: transform 1s ease;
+  }
+
+  .envelope.opened {
+    transform: translateY(-30px) scale(0.9);
+    opacity: 0;
+  }
+
+  .letter {
+    display: none;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    max-width: 85%;
+    line-height: 1.8;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+    transition: all 1s ease;
+  }
+
+  .letter.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    animation: floatLetter 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatLetter {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-10px) scale(1.02); }
+  }
+
+  .heart {
+    position: absolute;
+    color: #ff5ca0;
+    font-size: 20px;
+    animation: float 2s linear forwards;
+  }
+
+  @keyframes float {
+    from { transform: translate(0,0) scale(1); opacity: 1; }
+    to { transform: translate(-20px, -150px) scale(1.5); opacity: 0; }
+  }
+
+  /* Cursor hearts */
+  .cursor-heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 18px;
+    animation: fadeUp 1s linear forwards;
+  }
+
+  @keyframes fadeUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-40px); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" autoplay loop>
+  <source src="can't help falling in love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Section 1 -->
+<section id="name-section" class="active visible">
+  <h1>Hi there 💕 What's your name?</h1>
+  <input type="text" id="nameInput" placeholder="Type your name here">
+  <button onclick="nextSection('fit-section')">Continue</button>
+</section>
+
+<!-- Section 2 -->
+<section id="fit-section">
+  <h2>This is why I think I'm fit to be your girlfriend FOREVER! 💘</h2>
+  <button onclick="nextSection('music-section')">Next</button>
+</section>
+
+<!-- Section 3 -->
+<section id="music-section">
+  <h2>I have good music taste 🎶</h2>
+  <div class="playlist">
+    <div class="track">
+      <p>💗 Paul Partohap - P.S. I LOVE YOU (Lyric Video)t</p>
+      <audio controls>
+        <source src="Paul Partohap - P.S. I LOVE YOU (Lyric Video).mp3" type="audio/mpeg">
+      </audio>
+    </div>
+    <div class="track">
+      <p>💞 Miguel - Sure Thing (Lyrics)</p>
+      <audio controls>
+        <source src="Miguel - Sure Thing (Lyrics).mp3" type="audio/mpeg">
+      </audio>
+    </div>
+    <div class="track">
+      <p>💖 Nessa Barrett - die first (Lyrics)</p>
+      <audio controls>
+        <source src="Nessa Barrett - die first (Lyrics).mp3" type="audio/mpeg">
+      </audio>
+    </div>
+  </div>
+  <button onclick="nextSection('photos-section')">Next</button>
+</section>
+
+<!-- Section 4 -->
+<section id="photos-section">
+  <h2>I'm kind of attractive so I carry a bit of good genes 😚</h2>
+  <div class="photos">
+    <img src="me1.jpg">
+    <img src="me2.jpg">
+	<img src="me3.jpg">
+	<img src="me4.jpg">
+  </div>
+  <button onclick="nextSection('love-section')">Next</button>
+</section>
+
+<!-- Section 5 -->
+<section id="love-section">
+  <h2>I can love you, stay loyal, and yap!! 💞</h2>
+  <button onclick="nextSection('letter-section')">Next</button>
+</section>
+
+<!-- Section 6 -->
+<section id="letter-section">
+  <h2>💌 A Letter for You</h2>
+  <div class="envelope-container">
+    <div class="envelope" id="envelope" onclick="openEnvelope()"></div>
+  </div>
+  <div class="letter" id="letter">
+    <p>
+      Thank you for choosing me everyday despite my flaws.<br>
+      Thank you for loving me and showing me how love should be and being my person.<br>
+      I love you so much and I hope you know that, I will never ever leave you because I want us to stay
+      together until the end. I want to spend the rest of my life with you and be each other's biggest supporter.<br><br>
+      💗 Jheslyn
+    </p>
+  </div>
+</section>
+
+<script>
+  // Smooth section transitions
+  function nextSection(id) {
+    const current = document.querySelector("section.active");
+    const next = document.getElementById(id);
+
+    current.classList.remove("visible");
+    setTimeout(() => {
+      current.classList.remove("active");
+      next.classList.add("active");
+      setTimeout(() => next.classList.add("visible"), 50);
+    }, 600);
+  }
+
+  // Envelope open animation
+  function openEnvelope() {
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+
+    envelope.classList.add('opened');
+    setTimeout(() => {
+      envelope.style.display = 'none';
+      letter.classList.add('show');
+      createHearts();
+    }, 900);
+  }
+
+  // Floating hearts when letter opens
+  function createHearts() {
+    const container = document.querySelector('.envelope-container');
+    for (let i = 0; i < 15; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '💖';
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.animationDelay = `${Math.random()}s`;
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 2000);
+    }
+  }
+
+  // Cursor heart trail
+  document.addEventListener('mousemove', e => {
+    const heart = document.createElement('div');
+    heart.classList.add('cursor-heart');
+    heart.textContent = '💗';
+    heart.style.left = e.pageX + 'px';
+    heart.style.top = e.pageY + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1000);
+  });
+  // Fix autoplay issue - play music after first click
+document.addEventListener('click', () => {
+  const music = document.getElementById('bgMusic');
+  if (music.paused) {
+    music.play().catch(err => console.log('Autoplay blocked:', err));
+  }
+}, { once: true });
+</script>
+</body>
+</html>
+
+
+
+
